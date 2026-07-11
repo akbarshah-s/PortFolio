@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akbarsha | Space Development Engineer Portfolio</title>
+  
+  <meta name="description" content="Immersive 3D Space & Anti-Gravity Personal Portfolio of Akbarsha, Web Developer, Designer and Innovator at CCET.">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            orbitron: ['Orbitron', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            space: {
+              dark: '#020208',
+              darker: '#010103',
+              light: '#0a0a24',
+              blue: '#00d2ff',
+              purple: '#9d4edd',
+              cyan: '#00f5d4',
+              pink: '#ff007f',
+            }
+          },
+          boxShadow: {
+            'neon-blue': '0 0 15px rgba(0, 210, 255, 0.4)',
+            'neon-purple': '0 0 15px rgba(157, 78, 221, 0.4)',
+            'neon-cyan': '0 0 15px rgba(0, 245, 212, 0.4)',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-space-dark text-slate-100 font-sans selection:bg-space-cyan selection:text-space-dark select-none">
+
+  <!-- Three.js Background Canvas -->
+  <canvas id="webgl-background"></canvas>
+
+  <!-- Cinematic Loader Overlay -->
+  <div id="loader-overlay">
+    <div class="orbit-loader mb-8">
+      <div class="loader-inner one"></div>
+      <div class="loader-inner two"></div>
+      <div class="loader-inner three"></div>
+    </div>
+    <div id="loader-status" class="font-orbitron text-space-blue font-bold tracking-widest text-center text-sm md:text-base animate-pulse">
+      BOOTING NAVIGATION DECK...
+    </div>
+    <div class="text-xs text-slate-500 mt-2 font-mono">STABLE GRAVITY CORES: LOADED</div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-6 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto flex justify-between items-center bg-space-light/20 backdrop-blur-md border border-white/5 py-3 px-6 rounded-full shadow-lg">
+      <a href="#" class="font-orbitron font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-space-blue to-space-cyan tracking-wider flex items-center gap-2">
+        <i data-lucide="orbit" class="w-6 h-6 text-space-blue animate-spin" style="animation-duration: 10s;"></i>
+        AKBARSHA
+      </a>
+      
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 font-orbitron text-xs font-semibold tracking-wider">
+        <a href="#about" class="hover:text-space-blue transition-colors relative group py-1">ABOUT
+          <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-space-blue transition-all group-hover:w-full"></span>
+        </a>
+        <a href="#skills" class="hover:text-space-purple transition-colors relative group py-1">SKILLS
+          <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-space-purple transition-all group-hover:w-full"></span>
+        </a>
+        <a href="#projects" class="hover:text-space-cyan transition-colors relative group py-1">PROJECTS
+          <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-space-cyan transition-all group-hover:w-full"></span>
+        </a>
+        <a href="#timeline" class="hover:text-space-blue transition-colors relative group py-1">TIMELINE
+          <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-space-blue transition-all group-hover:w-full"></span>
+        </a>
+        <a href="#gallery" class="hover:text-space-purple transition-colors relative group py-1">GALLERY
+          <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-space-purple transition-all group-hover:w-full"></span>
+        </a>
+        <a href="#contact" class="px-5 py-2 rounded-full border border-space-cyan/30 text-space-cyan hover:bg-space-cyan hover:text-space-dark hover:shadow-neon-cyan transition-all duration-300">CONTACT</a>
+      </nav>
+      
+      <!-- Mobile Nav Hamburguer -->
+      <button class="md:hidden text-space-blue hover:text-white" id="mobile-menu-btn">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-4 right-4 bg-space-dark/95 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-2xl flex flex-col gap-4 font-orbitron text-center text-sm font-semibold tracking-widest transition-all">
+      <a href="#about" class="py-2 hover:bg-white/5 rounded-lg text-slate-100 hover:text-space-blue">ABOUT</a>
+      <a href="#skills" class="py-2 hover:bg-white/5 rounded-lg text-slate-100 hover:text-space-purple">SKILLS</a>
+      <a href="#projects" class="py-2 hover:bg-white/5 rounded-lg text-slate-100 hover:text-space-cyan">PROJECTS</a>
+      <a href="#timeline" class="py-2 hover:bg-white/5 rounded-lg text-slate-100 hover:text-space-blue">TIMELINE</a>
+      <a href="#gallery" class="py-2 hover:bg-white/5 rounded-lg text-slate-100 hover:text-space-purple">GALLERY</a>
+      <a href="#contact" class="py-2 mt-2 border border-space-cyan/35 text-space-cyan hover:bg-space-cyan hover:text-space-dark rounded-full">CONTACT</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="min-h-screen flex items-center justify-center relative px-4 overflow-hidden pt-20" id="hero">
+    <div class="max-w-6xl mx-auto text-center z-10 w-full flex flex-col items-center">
+      <!-- Floating HUD Element -->
+      <div class="px-4 py-1.5 rounded-full border border-space-blue/30 bg-space-blue/10 text-space-blue font-orbitron text-xs font-bold tracking-widest mb-6 animate-pulse floating-element flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-space-cyan animate-ping"></span>
+        GRAVITY CONTROLS ENGAGED
+      </div>
+      
+      <h1 class="font-orbitron font-extrabold text-4xl sm:text-6xl md:text-8xl tracking-tight text-white mb-6 uppercase">
+        <span class="text-glow-blue">AKBARSHA</span>
+      </h1>
+      
+      <!-- Typing Subtitle -->
+      <h2 class="text-xl md:text-3xl font-orbitron font-medium text-transparent bg-clip-text bg-gradient-to-r from-space-cyan to-space-blue h-10 select-text" id="typing-text-container">
+        <span id="typing-text" class="typing-cursor"></span>
+      </h2>
+      
+      <p class="mt-6 max-w-xl text-slate-400 text-sm md:text-md leading-relaxed">
+        Building high-fidelity applications, immersive space-themed visual interfaces, and robust systems at the edge of the digital stellar horizon.
+      </p>
+      
+      <div class="flex gap-4 md:gap-6 mt-10">
+        <a href="#projects" class="px-8 py-3.5 rounded-full font-orbitron text-xs font-bold tracking-widest bg-gradient-to-r from-space-blue to-space-purple text-white shadow-neon-blue hover:shadow-neon-purple hover:scale-105 transition-all duration-300">EXPLORE WORK</a>
+        <a href="#contact" class="px-8 py-3.5 rounded-full font-orbitron text-xs font-bold tracking-widest border border-white/20 text-white hover:bg-white/5 hover:border-space-cyan hover:shadow-neon-cyan transition-all duration-300">CONTACT DECK</a>
+      </div>
+      
+      <!-- Interactive Gravity HUD parameters -->
+      <div class="mt-16 flex justify-center gap-8 md:gap-16 border-t border-white/5 pt-8 text-xs font-mono text-slate-500">
+        <div class="flex flex-col items-center">
+          <span>GRAVITY ACCEL</span>
+          <span class="text-space-cyan font-bold" id="hud-gravity">0.00 G</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <span>VELOCITY</span>
+          <span class="text-space-purple font-bold">299,792 km/s</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <span>SECTOR COORDINATES</span>
+          <span class="text-space-blue font-bold">CCET-S1.X9</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Floating Arrow Scroll Indicator -->
+    <a href="#about" class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center text-slate-500 hover:text-space-blue transition-colors group">
+      <span class="font-mono text-[10px] tracking-widest mb-2 opacity-60 group-hover:opacity-100 transition-opacity">ORBIT DOWN</span>
+      <i data-lucide="chevron-down" class="w-6 h-6 animate-bounce text-space-blue"></i>
+    </a>
+  </section>
+
+  <!-- About Me Section -->
+  <section class="min-h-screen py-24 px-4 relative flex items-center" id="about">
+    <div class="max-w-6xl mx-auto w-full relative z-10">
+      <div class="flex items-center gap-4 mb-16">
+        <div class="w-12 h-[1px] bg-space-blue"></div>
+        <h2 class="font-orbitron font-extrabold text-3xl md:text-5xl text-glow-blue uppercase">01 / Commander Core</h2>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Floating Avatar / HUD image frame -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-72 h-96 group">
+            <!-- Neon HUD Border frames -->
+            <div class="absolute -inset-4 border border-space-blue/20 rounded-2xl pointer-events-none group-hover:border-space-blue/50 transition-colors animate-pulse"></div>
+            <div class="absolute -top-3 -left-3 w-6 h-6 border-t-2 border-l-2 border-space-cyan rounded-tl-lg"></div>
+            <div class="absolute -top-3 -right-3 w-6 h-6 border-t-2 border-r-2 border-space-blue rounded-tr-lg"></div>
+            <div class="absolute -bottom-3 -left-3 w-6 h-6 border-b-2 border-l-2 border-space-purple rounded-bl-lg"></div>
+            <div class="absolute -bottom-3 -right-3 w-6 h-6 border-b-2 border-r-2 border-space-pink rounded-br-lg"></div>
+            
+            <!-- Hologram Line Glitch overlays -->
+            <div class="absolute inset-0 bg-gradient-to-t from-space-dark/80 via-transparent to-transparent z-10 pointer-events-none"></div>
+            
+            <!-- Image Frame -->
+            <div class="w-full h-full rounded-xl overflow-hidden border border-white/10 glass-panel holo-glow">
+              <img src="C:\Users\akbar\Desktop\My Website\Akbarsha Executive.jpeg" alt="Akbarsha Portrait" class="w-full h-full object-cover contrast-125 brightness-90 group-hover:scale-105 transition-all duration-700">
+            </div>
+            
+            <!-- Floating hud element displaying details -->
+            <div class="absolute -bottom-6 -right-6 glass-panel border-space-blue/40 px-4 py-2 border flex items-center gap-3 shadow-lg">
+              <img src="assets/ccet-logo.png" alt="CCET Logo" class="w-8 h-8 object-contain">
+              <div class="font-mono text-[10px]">
+                <div class="text-white font-bold">CCET CADET</div>
+                <div class="text-space-cyan">DEPT OF COMP. SCIENCE</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- About Description text inside glass panel -->
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <div class="glass-panel p-8 md:p-10 border-white/5 space-y-6">
+            <h3 class="font-orbitron text-xl font-bold text-space-cyan uppercase tracking-wider">Lanching Web Frontiers & Creative Code Systems</h3>
+            <p class="text-slate-350 text-sm md:text-base leading-relaxed select-text">
+              Greetings! I'm <strong class="text-white font-semibold">Akbarsha</strong>, a computer science engineering undergraduate student and designer specializing in crafting responsive, beautiful and physics-integrated software solutions. 
+            </p>
+            <p class="text-slate-350 text-sm md:text-base leading-relaxed select-text">
+              My coding journey revolves around creating innovative digital platforms. Balancing visual aesthetics and programming algorithms, I specialize in combining systems engineering with cutting-edge UI structures. I am currently honing my engineering abilities at <strong class="text-space-blue font-medium">Carmel College of Engineering & Technology (CCET)</strong>, where I work with web technologies, database designs, and game systems.
+            </p>
+            
+            <div class="grid grid-cols-2 gap-6 pt-4 border-t border-white/5 font-mono text-xs text-slate-400">
+              <div>
+                <span class="text-space-blue">CODING RADAR:</span>
+                <p class="text-white font-bold mt-1">Full-Stack Javascript, Python, game-loop mechanics.</p>
+              </div>
+              <div>
+                <span class="text-space-purple">MISSION FOCUS:</span>
+                <p class="text-white font-bold mt-1">Stellar UI Graphics, Intelligent automation, immersive systems.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="flex gap-4 self-start">
+            <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
+              <i data-lucide="shield-check" class="text-space-cyan w-4 h-4"></i> Secure Connection ENCRYPTED
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="min-h-screen py-24 px-4 relative flex items-center bg-space-light/5" id="skills">
+    <div class="max-w-6xl mx-auto w-full z-10">
+      <div class="flex items-center gap-4 mb-2">
+        <div class="w-12 h-[1px] bg-space-purple"></div>
+        <h2 class="font-orbitron font-extrabold text-3xl md:text-5xl text-glow-purple uppercase">02 / Stellar Loadout</h2>
+      </div>
+      <p class="text-slate-400 text-xs md:text-sm font-mono tracking-wider ml-16 mb-16 uppercase">Hover to rotate three-dimensional orbital skill spheres</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Skill categories 1 -->
+        <div class="glass-panel glass-card-blue p-6 md:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start mb-6">
+              <i data-lucide="code-2" class="w-10 h-10 text-space-blue"></i>
+              <span class="text-[10px] font-mono text-space-blue border border-space-blue/30 px-2 py-0.5 rounded-full font-bold">SYSTEM CORE</span>
+            </div>
+            <h3 class="font-orbitron text-lg font-bold text-white mb-4">Frontend Engines</h3>
+            <ul class="text-sm font-mono text-slate-300 space-y-3 mb-8">
+              <li class="flex justify-between border-b border-white/5 pb-2">
+                <span>HTML5 / CSS3 / JS</span>
+                <span class="text-space-blue font-bold">100%</span>
+              </li>
+              <li class="flex justify-between border-b border-white/5 pb-2">
+                <span>Tailwind CSS</span>
+                <span class="text-space-blue font-bold">95%</span>
+              </li>
+              <li class="flex justify-between border-b border-white/5 pb-2">
+                <span>React Ecosystem</span>
+                <span class="text-space-blue font-bold">85%</span>
+              </li>
+              <li class="flex justify-between border-b border-white/5 pb-2">
+                <span>Three.js / WebGL</span>
+                <span class="text-space-blue font-bold">80%</span>
+              </li>
+            </ul>
+          </div>
+          <!-- 3D Skill canvas inside card! -->
+          <div class="skill-sphere-canvas" id="canvas-skill-1"></div>
+        </div>
+        
+        <!-- Skill categories 2 -->
+        <div class="glass-panel glass-card-purple p-6 md:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start mb-6">
+              <i data-lucide="cpu" class="w-10 h-10 text-space-purple"></i>
+              <span class="text-[10px] font-mono text-space-purple border border-space-purple/30 px-2 py-0.5 rounded-full font-bold">SERVER DECK</span>
+            </div>
+            <h3 class="font-orbitron text-lg font-bold text-white mb-4">Backend & Databases</h3>
+            <ul class="text-sm font-mono text-slate-300 space-y-3 mb-8">
+              <li class="flex justify-between border-b border-white/5 pb-2">
+                <span>Node.js / Express</span>
+                <span class="text-space-purple font-bold">90%</span>
+              </li>
+              <li class="flex justify-between border-b border-white/5 pb-2">
+                <span>Python Mechanics</span>
+                <span class="text-space-purple font-bold">85%</span>
+              </li>
+              <li class="flex justify-between border-b border-white/5 pb-2">
+                <span>SQL / PostgreSQL</span>
+                <span class="text-space-purple font-bold">80%</span>
+              </li>
+              <li class="flex justify-between border-b border-white/5 pb-2">
+                <span>MongoDB & Redis</span>
+                <span class="text-space-purple font-bold">75%</span>
+              </li>
+            </ul>
+          </div>
+          <div class="skill-sphere-canvas" id="canvas-skill-2"></div>
+        </div>
+        
+        <!-- Skill categories 3 -->
+        <div class="glass-panel glass-card-cyan p-6 md:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start mb-6">
+              <i data-lucide="gamepad-2" class="w-10 h-10 text-space-cyan"></i>
+              <span class="text-[10px] font-mono text-space-cyan border border-space-cyan/30 px-2 py-0.5 rounded-full font-bold">ORBIT DECKS</span>
+            </div>
+            <h3 class="font-orbitron text-lg font-bold text-white mb-4">Design & Innovation</h3>
+            <ul class="text-sm font-mono text-slate-300 space-y-3 mb-8">
+              <li class="flex justify-between border-b border-white/5 pb-2">
+                <span>Figma UI/UX Mockups</span>
+                <span class="text-space-cyan font-bold">95%</span>
+              </li>
+              <li class="flex justify-between border-b border-white/5 pb-2">
+                <span>Unity 3D Development</span>
+                <span class="text-space-cyan font-bold">80%</span>
+              </li>
+              <li class="flex justify-between border-b border-white/5 pb-2">
+                <span>API Protocol Structures</span>
+                <span class="text-space-cyan font-bold">85%</span>
+              </li>
+              <li class="flex justify-between border-b border-white/5 pb-2">
+                <span>Git Version Command</span>
+                <span class="text-space-cyan font-bold">90%</span>
+              </li>
+            </ul>
+          </div>
+          <div class="skill-sphere-canvas" id="canvas-skill-3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="min-h-screen py-24 px-4 relative flex items-center" id="projects">
+    <div class="max-w-6xl mx-auto w-full z-10">
+      <div class="flex items-center gap-4 mb-2">
+        <div class="w-12 h-[1px] bg-space-cyan"></div>
+        <h2 class="font-orbitron font-extrabold text-3xl md:text-5xl text-glow-cyan uppercase">03 / Orbital Spacecrafts</h2>
+      </div>
+      <p class="text-slate-400 text-xs md:text-sm font-mono tracking-wider ml-16 mb-16 uppercase">A collection of custom projects and active prototypes built in zero gravity</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- Project 1: PlayNCode -->
+        <div class="glass-panel glass-card-blue p-6 flex flex-col gap-6 text-left group">
+          <div class="flex justify-between items-center text-xs font-mono text-space-blue">
+            <span class="flex items-center gap-1.5"><i data-lucide="gamepad-2" class="w-4 h-4"></i> EDTECH PLATFORM</span>
+            <span class="border border-space-blue/30 px-3 py-1 rounded-full font-bold">LAUNCHED</span>
+          </div>
+          <div class="space-y-2">
+            <h3 class="font-orbitron text-xl font-extrabold text-white tracking-wide uppercase transition-colors group-hover:text-space-blue">PLAYNCODE</h3>
+            <p class="text-xs text-slate-400 font-mono">GAMIFIED PROGRAMMING LEARNING SYSTEM</p>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed min-h-[72px]">
+            An immersive platform integrating game mechanics with step-by-step programming education (Python, Java, HTML). Promotes algorithmic logical thinking by allowing students to solve puzzle stages through compiling code snippets.
+          </p>
+          <div class="flex flex-wrap gap-2 text-[10px] font-mono">
+            <span class="bg-space-blue/10 border border-space-blue/30 px-2 py-0.5 rounded text-space-blue">React.js</span>
+            <span class="bg-space-purple/10 border border-space-purple/30 px-2 py-0.5 rounded text-space-purple">Phaser.js</span>
+            <span class="bg-space-cyan/10 border border-space-cyan/30 px-2 py-0.5 rounded text-space-cyan">Node.js</span>
+            <span class="bg-white/5 border border-white/10 px-2 py-0.5 rounded text-slate-400">PostgreSQL</span>
+          </div>
+          <div class="flex justify-between items-center mt-4 border-t border-white/5 pt-4">
+            <span class="text-xs text-slate-400 font-mono">DOCK: 2026.04</span>
+            <a href="https://github.com/akbarsha" target="_blank" class="flex items-center gap-1 text-xs font-orbitron font-bold text-space-blue hover:underline">
+              TRANSMIT LOGS <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 2: AS Coconut Wholesales -->
+        <div class="glass-panel glass-card-purple p-6 flex flex-col gap-6 text-left group">
+          <div class="flex justify-between items-center text-xs font-mono text-space-purple">
+            <span class="flex items-center gap-1.5"><i data-lucide="store" class="w-4 h-4"></i> E-COMMERCE & WHOLESALE</span>
+            <span class="border border-space-purple/30 px-3 py-1 rounded-full font-bold">OPERATIONAL</span>
+          </div>
+          <div class="space-y-2">
+            <h3 class="font-orbitron text-xl font-extrabold text-white tracking-wide uppercase transition-colors group-hover:text-space-purple">AS COCONUT WHOLESALES</h3>
+            <p class="text-xs text-slate-400 font-mono">GLOBAL SUPPLY LINE WEB PORTAL</p>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed min-h-[72px]">
+            A specialized wholesale platform designed for global coconut distribution supply chains. Features a real-time order pricing model, live bulk shipping tracking metrics, and a WhatsApp business communication system.
+          </p>
+          <div class="flex flex-wrap gap-2 text-[10px] font-mono">
+            <span class="bg-space-blue/10 border border-space-blue/30 px-2 py-0.5 rounded text-space-blue">HTML5/JS</span>
+            <span class="bg-space-purple/10 border border-space-purple/30 px-2 py-0.5 rounded text-space-purple">Tailwind CSS</span>
+            <span class="bg-space-cyan/10 border border-space-cyan/30 px-2 py-0.5 rounded text-space-cyan">WhatsApp API</span>
+            <span class="bg-white/5 border border-white/10 px-2 py-0.5 rounded text-slate-400">Node API</span>
+          </div>
+          <div class="flex justify-between items-center mt-4 border-t border-white/5 pt-4">
+            <span class="text-xs text-slate-400 font-mono">DOCK: 2026.04</span>
+            <a href="https://github.com/akbarsha" target="_blank" class="flex items-center gap-1 text-xs font-orbitron font-bold text-space-purple hover:underline">
+              TRANSMIT LOGS <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 3: Smart Appointment System -->
+        <div class="glass-panel glass-card-cyan p-6 flex flex-col gap-6 text-left group">
+          <div class="flex justify-between items-center text-xs font-mono text-space-cyan">
+            <span class="flex items-center gap-1.5"><i data-lucide="activity" class="w-4 h-4"></i> QUEUE INFRASTRUCTURE</span>
+            <span class="border border-space-cyan/30 px-3 py-1 rounded-full font-bold">PROTOTYPE</span>
+          </div>
+          <div class="space-y-2">
+            <h3 class="font-orbitron text-xl font-extrabold text-white tracking-wide uppercase transition-colors group-hover:text-space-cyan">SMART MED APPOINTMENT</h3>
+            <p class="text-xs text-slate-400 font-mono">TOKEN MANAGER & REAL-TIME QUEUE SYNC</p>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed min-h-[72px]">
+            A patient-focused clinic queue organizer. Resolves hospital lobby delays through live-updating token estimations, automated doctor scheduling boards, and real-time dashboard notifications.
+          </p>
+          <div class="flex flex-wrap gap-2 text-[10px] font-mono">
+            <span class="bg-space-blue/10 border border-space-blue/30 px-2 py-0.5 rounded text-space-blue">Vanilla JS</span>
+            <span class="bg-space-purple/10 border border-space-purple/30 px-2 py-0.5 rounded text-space-purple">Express.js</span>
+            <span class="bg-space-cyan/10 border border-space-cyan/30 px-2 py-0.5 rounded text-space-cyan">Socket.io</span>
+            <span class="bg-white/5 border border-white/10 px-2 py-0.5 rounded text-slate-400">MongoDB</span>
+          </div>
+          <div class="flex justify-between items-center mt-4 border-t border-white/5 pt-4">
+            <span class="text-xs text-slate-400 font-mono">DOCK: 2026.04</span>
+            <a href="https://github.com/akbarsha" target="_blank" class="flex items-center gap-1 text-xs font-orbitron font-bold text-space-cyan hover:underline">
+              TRANSMIT LOGS <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 4: The Hunter of Malabar -->
+        <div class="glass-panel glass-card-blue p-6 flex flex-col gap-6 text-left group">
+          <div class="flex justify-between items-center text-xs font-mono text-space-blue">
+            <span class="flex items-center gap-1.5"><i data-lucide="skull" class="w-4 h-4"></i> 3D GAMEPLAY Engine</span>
+            <span class="border border-space-blue/30 px-3 py-1 rounded-full font-bold">DEVELOPMENT</span>
+          </div>
+          <div class="space-y-2">
+            <h3 class="font-orbitron text-xl font-extrabold text-white tracking-wide uppercase transition-colors group-hover:text-space-blue">THE HUNTER OF MALABAR</h3>
+            <p class="text-xs text-slate-400 font-mono">FOLKLORE SURVIVAL ADVENTURE GAME</p>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed min-h-[72px]">
+            A 3D horror mystery game exploring mythical spirits of Kerala, India. Features advanced riddle systems, dynamic soundscapes, ghost pathfinding AI, and procedural atmospheric rendering.
+          </p>
+          <div class="flex flex-wrap gap-2 text-[10px] font-mono">
+            <span class="bg-space-blue/10 border border-space-blue/30 px-2 py-0.5 rounded text-space-blue">Unity 3D</span>
+            <span class="bg-space-purple/10 border border-space-purple/30 px-2 py-0.5 rounded text-space-purple">C# Modules</span>
+            <span class="bg-space-cyan/10 border border-space-cyan/30 px-2 py-0.5 rounded text-space-cyan">Shader Graph</span>
+            <span class="bg-white/5 border border-white/10 px-2 py-0.5 rounded text-slate-400">Blender</span>
+          </div>
+          <div class="flex justify-between items-center mt-4 border-t border-white/5 pt-4">
+            <span class="text-xs text-slate-400 font-mono">DOCK: 2026.02</span>
+            <a href="https://github.com/akbarsha" target="_blank" class="flex items-center gap-1 text-xs font-orbitron font-bold text-space-blue hover:underline">
+              TRANSMIT LOGS <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section class="min-h-screen py-24 px-4 relative flex items-center bg-space-light/5" id="timeline">
+    <div class="max-w-6xl mx-auto w-full relative z-10">
+      <div class="flex items-center gap-4 mb-20">
+        <div class="w-12 h-[1px] bg-space-blue"></div>
+        <h2 class="font-orbitron font-extrabold text-3xl md:text-5xl text-glow-blue uppercase">04 / Orbit Timeline</h2>
+      </div>
+      
+      <!-- Relative container for vertical beam alignment -->
+      <div class="relative">
+        <!-- Glowing vertical energy beam line -->
+        <div class="timeline-beam"></div>
+        
+        <!-- Timeline Item 1: College CCET -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 relative">
+          <!-- Left Content -->
+          <div class="md:text-right flex flex-col md:items-end justify-center">
+            <span class="font-mono text-space-blue font-bold tracking-widest text-xs">2024 - PRESENT</span>
+            <h3 class="font-orbitron text-xl font-black text-white mt-1">CARMEL COLLEGE (CCET)</h3>
+            <p class="font-mono text-[10px] text-space-cyan uppercase tracking-widest mt-1">CADET OFFICER OF COMPUTER SCIENCE & ENG.</p>
+          </div>
+          <!-- Node Dot in the center (visible on desktop) -->
+          <div class="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-space-dark border-4 border-space-blue shadow-neon-blue z-20"></div>
+          <!-- Right Content (inside glass panel) -->
+          <div class="glass-panel p-6 border-white/5">
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Pursuing a Bachelor's Degree in Computer Science and Engineering. Exploring core systems like Algorithmic Programming with Python, C Programming foundations, data structures, and computer organization arrays. Leading frontend design setups for college events and community portals.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 2: PlayNCode development -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 relative">
+          <!-- Left Content (inside glass panel) -->
+          <div class="glass-panel p-6 border-white/5 order-2 md:order-1">
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Researched, wireframed and coded "PlayNCode" platform. Merged game elements (canvas canvas controls, sprites, quest triggers) into programming courses to evaluate gamified learning benefits. Configured full stack systems with Express servers, web databases and active interfaces.
+            </p>
+          </div>
+          <!-- Node Dot in the center (visible on desktop) -->
+          <div class="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-space-dark border-4 border-space-purple shadow-neon-purple z-20"></div>
+          <!-- Right Content (Details) -->
+          <div class="flex flex-col items-start justify-center order-1 md:order-2">
+            <span class="font-mono text-space-purple font-bold tracking-widest text-xs">2026.04 (DOCK APEX)</span>
+            <h3 class="font-orbitron text-xl font-black text-white mt-1">PLAYNCODE DECK LAUNCH</h3>
+            <p class="font-mono text-[10px] text-space-purple uppercase tracking-widest mt-1">LEAD FULL-STACK ARCHITECT</p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 3: Project AS Coconut & Frost Mix -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 relative">
+          <!-- Left Content -->
+          <div class="md:text-right flex flex-col md:items-end justify-center">
+            <span class="font-mono text-space-cyan font-bold tracking-widest text-xs">2026.03 - 2026.04</span>
+            <h3 class="font-orbitron text-xl font-black text-white mt-1">COMMERCIAL PRODUCTS DEPLOYMENT</h3>
+            <p class="font-mono text-[10px] text-space-cyan uppercase tracking-widest mt-1">INNOVATION & CORE SYSTEM ANALYST</p>
+          </div>
+          <!-- Node node center -->
+          <div class="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-space-dark border-4 border-space-cyan shadow-neon-cyan z-20"></div>
+          <!-- Right Content (inside glass panel) -->
+          <div class="glass-panel p-6 border-white/5">
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Simultaneously designed digital portals for "AS Coconut wholesales" and the startup campaign for "Frost Mix Ready Cold Coffee". Handled layout scaling, SEO architectures, and local CRM pathways (WhatsApp links and customer inquiry funnels) yielding high engagement ratings.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 3D Gallery Section -->
+  <section class="min-h-screen py-24 px-4 relative flex items-center" id="gallery">
+    <div class="max-w-6xl mx-auto w-full z-10 text-center">
+      <div class="flex items-center gap-4 mb-2 justify-center">
+        <div class="w-12 h-[1px] bg-space-pink"></div>
+        <h2 class="font-orbitron font-extrabold text-3xl md:text-5xl text-glow-purple uppercase">05 / Holographic Log</h2>
+        <div class="w-12 h-[1px] bg-space-pink"></div>
+      </div>
+      <p class="text-slate-400 text-xs md:text-sm font-mono tracking-wider mb-16 uppercase">Space elements & digital landscapes drifting in parallax</p>
+      
+      <!-- 3D Parallax Gallery Frame wrapper -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Frame 1 -->
+        <div class="glass-panel p-4 border-white/5 flex flex-col gap-4 group cursor-pointer overflow-hidden transform hover:-translate-y-2 hover:scale-102 transition-all">
+          <div class="relative h-64 rounded-lg overflow-hidden border border-white/10 holo-glow bg-slate-900">
+            <!-- Simulated image using placeholder/grad but premium -->
+            <div class="absolute inset-0 bg-gradient-to-tr from-space-blue/30 via-slate-933 to-space-purple/30 z-0"></div>
+            <!-- Stars dynamic particles visual overlay inside the frame -->
+            <div class="absolute inset-0 flex flex-col justify-center items-center p-6 text-center select-none">
+              <i data-lucide="satellite" class="w-12 h-12 text-space-blue mb-4 animate-bounce"></i>
+              <span class="font-orbitron text-white text-md font-bold tracking-wider mb-2">STELLAR LABS</span>
+              <p class="text-[10px] text-slate-400 max-w-[200px] leading-relaxed">Where space mechanics and structural web interfaces undergo stress testing</p>
+            </div>
+            <!-- Grid lines hud styling -->
+            <div class="absolute top-[10%] left-[10%] w-[80%] h-[80%] border border-dashed border-white/5 pointer-events-none"></div>
+          </div>
+          <div class="flex justify-between items-center text-xs font-mono text-slate-400 px-1">
+            <span>FILE: LAB_DOCKS.LOG</span>
+            <span class="text-space-blue">ACTIVE</span>
+          </div>
+        </div>
+
+        <!-- Frame 2 -->
+        <div class="glass-panel p-4 border-white/5 flex flex-col gap-4 group cursor-pointer overflow-hidden transform hover:-translate-y-2 hover:scale-102 transition-all">
+          <div class="relative h-64 rounded-lg overflow-hidden border border-white/10 holo-glow bg-slate-900">
+            <div class="absolute inset-0 bg-gradient-to-tr from-space-purple/30 via-slate-933 to-space-cyan/30 z-0"></div>
+            <div class="absolute inset-0 flex flex-col justify-center items-center p-6 text-center select-none">
+              <i data-lucide="atom" class="w-12 h-12 text-space-purple mb-4 animate-pulse"></i>
+              <span class="font-orbitron text-white text-md font-bold tracking-wider mb-2">PLAYNCODE FRAMEWAY</span>
+              <p class="text-[10px] text-slate-400 max-w-[200px] leading-relaxed">Engine graphs mapping visual sprites to code compilation modules</p>
+            </div>
+            <div class="absolute top-[10%] left-[10%] w-[80%] h-[80%] border border-dashed border-space-purple/10 pointer-events-none"></div>
+          </div>
+          <div class="flex justify-between items-center text-xs font-mono text-slate-400 px-1">
+            <span>FILE: CODE_GRID.MAP</span>
+            <span class="text-space-purple">STABLE</span>
+          </div>
+        </div>
+
+        <!-- Frame 3 -->
+        <div class="glass-panel p-4 border-white/5 flex flex-col gap-4 group cursor-pointer overflow-hidden transform hover:-translate-y-2 hover:scale-102 transition-all">
+          <div class="relative h-64 rounded-lg overflow-hidden border border-white/10 holo-glow bg-slate-900">
+            <div class="absolute inset-0 bg-gradient-to-tr from-space-cyan/30 via-slate-933 to-space-pink/30 z-0"></div>
+            <div class="absolute inset-0 flex flex-col justify-center items-center p-6 text-center select-none">
+              <i data-lucide="rocket" class="w-12 h-12 text-space-cyan mb-4 animate-pulse"></i>
+              <span class="font-orbitron text-white text-md font-bold tracking-wider mb-2">AS COCONUT EXPEDITION</span>
+              <p class="text-[10px] text-slate-400 max-w-[200px] leading-relaxed">Global network routing cargo supply paths from tropical coordinate portals</p>
+            </div>
+            <div class="absolute top-[10%] left-[10%] w-[80%] h-[80%] border border-dashed border-space-cyan/10 pointer-events-none"></div>
+          </div>
+          <div class="flex justify-between items-center text-xs font-mono text-slate-400 px-1">
+            <span>FILE: GLOBAL_ROUTE.BIN</span>
+            <span class="text-space-cyan">SHIPPED</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section class="min-h-screen py-24 px-4 relative flex items-center" id="contact">
+    <div class="max-w-4xl mx-auto w-full z-10">
+      <div class="flex items-center gap-4 mb-2 justify-center">
+        <div class="w-12 h-[1px] bg-space-cyan"></div>
+        <h2 class="font-orbitron font-extrabold text-3xl md:text-5xl text-glow-cyan uppercase">06 / Comms Uplink</h2>
+        <div class="w-12 h-[1px] bg-space-cyan"></div>
+      </div>
+      <p class="text-slate-400 text-xs md:text-sm font-mono tracking-wider text-center mb-16 uppercase">Send a subwave transmission across the space clusters</p>
+      
+      <div class="glass-panel p-8 md:p-12 border-space-cyan/20 shadow-[0_0_30px_rgba(0,245,212,0.15)] relative">
+        <!-- Floating neon corners -->
+        <span class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-space-cyan"></span>
+        <span class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-space-cyan"></span>
+        
+        <form id="space-contact-form" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="flex flex-col gap-2">
+              <label for="name" class="font-orbitron text-xs font-bold text-space-blue tracking-widest">TRANSMITTER CALLSIGN (NAME)</label>
+              <input type="text" id="name" required class="bg-space-dark/65 border border-white/10 rounded-lg p-3 text-sm focus:outline-none focus:border-space-blue focus:shadow-neon-blue transition-all" placeholder="Enter name...">
+            </div>
+            <div class="flex flex-col gap-2">
+              <label for="email" class="font-orbitron text-xs font-bold text-space-blue tracking-widest">CO-SECTOR MAILBOX (EMAIL)</label>
+              <input type="email" id="email" required class="bg-space-dark/65 border border-white/10 rounded-lg p-3 text-sm focus:outline-none focus:border-space-blue focus:shadow-neon-blue transition-all" placeholder="email@sector.com">
+            </div>
+          </div>
+          
+          <div class="flex flex-col gap-2">
+            <label for="subject" class="font-orbitron text-xs font-bold text-space-purple tracking-widest">FREQUENCY SUBJECT</label>
+            <input type="text" id="subject" class="bg-space-dark/65 border border-white/10 rounded-lg p-3 text-sm focus:outline-none focus:border-space-purple focus:shadow-neon-purple transition-all" placeholder="E.g., System deployment, Project collaboration...">
+          </div>
+          
+          <div class="flex flex-col gap-2">
+            <label for="message" class="font-orbitron text-xs font-bold text-space-cyan tracking-widest">SUB-SPACE TRANSMISSION (MESSAGE)</label>
+            <textarea id="message" rows="5" required class="bg-space-dark/65 border border-white/10 rounded-lg p-3 text-sm focus:outline-none focus:border-space-cyan focus:shadow-neon-cyan transition-all" placeholder="Type your coordinates here..."></textarea>
+          </div>
+          
+          <button type="submit" class="w-full py-4 rounded-lg font-orbitron font-bold text-sm tracking-widest bg-gradient-to-r from-space-cyan to-space-blue hover:from-space-blue hover:to-space-purple text-space-dark hover:text-white uppercase transition-all duration-500 shadow-neon-cyan hover:shadow-neon-purple flex items-center justify-center gap-2">
+            <i data-lucide="send" class="w-4 h-4"></i> TRANSMIT UPLINK
+          </button>
+        </form>
+        
+        <!-- Form submission status HUD overlay -->
+        <div id="form-success-overlay" class="hidden absolute inset-0 bg-space-dark/95 backdrop-blur-md rounded-2xl flex flex-col justify-center items-center text-center p-6 transition-all duration-500 z-30">
+          <i data-lucide="check-circle" class="w-16 h-16 text-space-cyan mb-4 animate-bounce"></i>
+          <h3 class="font-orbitron text-2xl font-black text-white uppercase tracking-widest mb-2">Transmission Transmitted</h3>
+          <p class="text-xs text-slate-400 font-mono max-w-sm">Sub-orbital energy levels stable. Your message packet has been routed successfully to Akbarsha's grid deck.</p>
+          <button onclick="resetSpaceForm()" class="mt-8 px-6 py-2 border border-space-cyan/30 text-space-cyan hover:bg-space-cyan/10 rounded-full font-mono text-xs">UPLINK ANOTHER COMMAND</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 border-t border-white/5 relative z-10 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+      
+      <!-- Left side footer -->
+      <div class="flex flex-col items-center md:items-start gap-2">
+        <span class="font-orbitron font-extrabold text-white text-md tracking-wider">AKBARSHA PORTFOLIO</span>
+        <span class="font-mono text-[10px] text-slate-500">© 2026 CO-SECTOR STAR CLUSTERS. ALL SYSTEMS ENGINE STEADY.</span>
+      </div>
+      
+      <!-- Right side navigation and networks -->
+      <div class="flex flex-col items-center md:items-end gap-4 font-mono text-xs">
+        <div class="flex items-center gap-4 text-slate-400">
+          <a href="https://github.com/akbarsha" target="_blank" class="hover:text-space-blue transition-colors flex items-center gap-1.5">
+            <i data-lucide="github" class="w-4 h-4"></i> GITHUB
+          </a>
+          <a href="https://linkedin.com" target="_blank" class="hover:text-space-blue transition-colors flex items-center gap-1.5">
+            <i data-lucide="linkedin" class="w-4 h-4"></i> LINKEDIN
+          </a>
+          <a href="#hero" class="hover:text-space-purple transition-colors flex items-center gap-1.5">
+            <i data-lucide="arrow-up" class="w-4 h-4"></i> TELEPORT UP
+          </a>
+        </div>
+        <span class="text-[9px] text-slate-600">CCET COORDINATE METADATA ENGINE STABLE</span>
+      </div>
+      
+    </div>
+  </footer>
+
+  <!-- Script Libraries -->
+  <!-- Three.js Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  
+  <!-- GSAP Libraries (ScrollTrigger handles scroll animation maps) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Primary space logic script -->
+  <script src="script.js"></script>
+</body>
+</html>
